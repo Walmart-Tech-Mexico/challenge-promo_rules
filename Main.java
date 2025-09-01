@@ -13,6 +13,34 @@ public class Main {
         // Crear promociones
         // Crear productos
         // Aplicar promociones y mostrar el precio final
+        // Crear promociones de ejemplo
+        Date hoy = new Date(); // Fecha actual para pruebas
+        Date inicioPromo1 = new Date(hoy.getTime() - 86400000); // Ayer
+        Date finPromo1 = new Date(hoy.getTime() + 86400000); // Mañana
+        Promocion promo1 = new Promocion("Descuento Electronica 10%", "Electronica", 0.10, inicioPromo1, finPromo1);
+
+        Date inicioPromo2 = new Date(hoy.getTime() - 86400000 * 2); // Anteayer
+        Date finPromo2 = new Date(hoy.getTime()); // Hoy
+        Promocion promo2 = new Promocion("Descuento Electronica 15%", "Electronica", 0.15, inicioPromo2, finPromo2);
+
+        Date inicioPromo3 = new Date(hoy.getTime()); // Hoy
+        Date finPromo3 = new Date(hoy.getTime() + 86400000 * 2); // Pasado mañana
+        Promocion promo3 = new Promocion("Descuento Ropa 20%", "Ropa", 0.20, inicioPromo3, finPromo3);
+
+        List<Promocion> promociones = List.of(promo1, promo2, promo3);
+
+        // Crear productos
+        Producto producto1 = new Producto("Laptop", "Electronica", 1000.0);
+        Producto producto2 = new Producto("Camisa", "Ropa", 50.0);
+
+        // Aplicar promociones y mostrar precios finales (casos de prueba)
+        System.out.println("Precio final para " + producto1.getNombre() + ": " +
+                AplicadorPromociones.aplicarPromociones(producto1, promociones, hoy));
+        // Esperado: 850.0 (max de 10% y 15%, pero promo2 termina hoy, assuming inclusive; max es 15%)
+
+        System.out.println("Precio final para " + producto2.getNombre() + ": " +
+                AplicadorPromociones.aplicarPromociones(producto2, promociones, hoy));
+        // Esperado: 40.0 (20%)
     }
 }
 
